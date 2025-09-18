@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CSS Font Control</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+  }
+  #colorful-paragraph {
+    border-style: solid;
+    padding: 10px;
+    width: 300px;
+    transition: all 0.3s ease;
+  }
+  label {
+    display: block;
+    margin-top: 10px;
+  }
+  input[type="number"] {
+    width: 60px;
+  }
+</style>
+</head>
+<body>
+
+<p id="colorful-paragraph">
+  This is the sample text that will be changed.
+</p>
+
+<div>
+  <label>Text Color (RGB): 
+    R <input type="number" id="r-text" min="0" max="255" value="0" />
+    G <input type="number" id="g-text" min="0" max="255" value="0" />
+    B <input type="number" id="b-text" min="0" max="255" value="0" />
+  </label>
+  <label>Border Color (RGB): 
+    R <input type="number" id="r-border" min="0" max="255" value="0" />
+    G <input type="number" id="g-border" min="0" max="255" value="0" />
+    B <input type="number" id="b-border" min="0" max="255" value="0" />
+  </label>
+  <label>Border Width (px): 
+    <input type="number" id="border-width" min="0" max="20" value="1" />
+  </label>
+</div>
+
+<script>
+  const para = document.getElementById('colorful-paragraph');
+
+  function updateColors() {
+    const rText = document.getElementById('r-text').value;
+    const gText = document.getElementById('g-text').value;
+    const bText = document.getElementById('b-text').value;
+    const textColor = `rgb(${rText},${gText},${bText})`;
+
+    const rBorder = document.getElementById('r-border').value;
+    const gBorder = document.getElementById('g-border').value;
+    const bBorder = document.getElementById('b-border').value;
+    const borderColor = `rgb(${rBorder},${gBorder},${bBorder})`;
+
+    const borderWidth = document.getElementById('border-width').value;
+
+    para.style.color = textColor;
+    para.style.borderColor = borderColor;
+    para.style.borderWidth = borderWidth + 'px';
+  }
+
+  document.querySelectorAll('input').forEach(input => {
+    input.addEventListener('input', updateColors);
+  });
+
+  updateColors();
+</script>
+
+</body>
+</html>

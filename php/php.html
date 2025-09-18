@@ -1,0 +1,54 @@
+<!-- Save as multiplication_table.php -->
+<!DOCTYPE html>
+<html>
+<head>
+<title>Multiplication Table</title>
+<style>
+  table {
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  td, th {
+    border: 1px solid #333;
+    padding: 8px;
+    text-align: center;
+  }
+  th {
+    background-color: #eee;
+  }
+</style>
+</head>
+<body>
+
+<h2>Multiplication Table Generator</h2>
+
+<form method="post" action="">
+  Enter a number: <input type="number" name="number" min="1" required />
+  <button type="submit">Generate</button>
+</form>
+
+<?php
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['number'])) {
+    $num = intval($_POST['number']);
+    echo "<h3>Multiplication Table from 1 to $num</h3>";
+    echo "<table>";
+    echo "<tr><th></th>";
+    for ($col = 1; $col <= $num; $col++) {
+        echo "<th>Col $col</th>";
+    }
+    echo "</tr>";
+
+    for ($row = 1; $row <= $num; $row++) {
+        echo "<tr>";
+        echo "<th>Row $row</th>";
+        for ($col = 1; $col <= $num; $col++) {
+            echo "<td>" . ($row * $col) . "</td>";
+        }
+        echo "</tr>";
+    }
+    echo "</table>";
+}
+?>
+
+</body>
+</html>

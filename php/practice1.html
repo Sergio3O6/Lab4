@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome To My Page</title>
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f0f8ff;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+  }
+  .profile-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    max-width: 400px;
+    text-align: center;
+    padding: 20px;
+  }
+  .profile-photo {
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 4px solid #4a90e2;
+  }
+  h1 {
+    color: #333;
+  }
+  p {
+    color: #555;
+  }
+  a {
+    color: #4a90e2;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  video {
+    margin-top: 15px;
+    max-width: 100%;
+    border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="profile-card">
+  <img src="https://static.wikia.nocookie.net/antagonists/images/a/ad/Bubble_Bass_Transparent.png" alt="Profile Photo" class="profile-photo" />
+  <h1>Sergio Medrano</h1>
+  <p>Hello! I'm Sergio, a passionate web developer and digital artist. I love creating beautiful and functional websites.</p>
+  <p>Check out my <a href="https://github.com/Sergio3O6" target="_blank" rel="noopener">GitHub profile</a>.</p>
+  <video controls>
+    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" type="video/webm" />
+    Your browser does not support the video tag.
+  </video>
+</div>
+
+</body>
+</html>
